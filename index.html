@@ -347,10 +347,10 @@ $('fclose').addEventListener('click',()=>{$('full').hidden=true});
     try{await d.save({filename:(S.g==='f'?'شهادة قارئة ترى':'شهادة قارئ يرى')+'.png',data:b})}
     catch(e){const c=e&&e.code;if(c==='declined')return;m.textContent=c==='rate_limited'?'انتظر لحظة ثم أعد المحاولة.':'لم يتمّ الحفظ هنا. اضغط على الشهادة لتكبيرها، ثم احفظها بالضغط المطوّل.';m.hidden=false;$('dl').hidden=c!=='rate_limited'}})}catch(e){}})();
 $('again').addEventListener('click',()=>{S={i:0,done:[],first:0,tries:0,name:S.name,g:S.g,started:true};$('end').hidden=true;paintPlate();save();show()});
-function save(){try{localStorage.setItem('sahn-qurtuba',JSON.stringify(S))}catch(e){}}
+function save(){}
 function boot(d){
-  try{const ls=JSON.parse(localStorage.getItem('sahn-qurtuba')||'null');if(ls){S.name=ls.name||'';S.g=ls.g||''}}catch(e){}
-  $('who').value=S.name||'';if(S.g)setG(S.g);
+  try{localStorage.removeItem('sahn-qurtuba')}catch(e){}
+  $('who').value='';
   paintPlate();
 }
 boot();
