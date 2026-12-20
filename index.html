@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صحن قرطبة المكسور</title>
+<meta name="claude:search" content="لعبة أسئلة تفاعلية مرافقة لرواية الأطفال «ريما ومصباح علاء الدين». يجيب القارئ عن عشرة أسئلة اختيار من متعدد، ومع كل جواب صحيح يحمل الزرزور ثرثار قطعة من صحن أندلسي مكسور حتى يكتمل. ترافقه شخصيات الرواية بصورها وتعليقاتها، وفي النهاية شهادة «قارئ يرى». ليلة زرقاء، وصحن أخضر وبنيّ، ونجمة وردية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--night:#16234a;--sky:#24396e;--gold:#f2c96b;--pink:#e07a9a;--cream:#f6eedb;--ink:#2a2140;--green:#2e6b4f;--brown:#3b2416}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:radial-gradient(120% 70% at 50% 0%,var(--sky),var(--night) 70%);color:#fff;font:17px/1.6 "Baloo Bhaijaan 2",Amiri,sans-serif;overflow-x:clip}
+button,input{font:inherit}
+body{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+button{touch-action:manipulation}
+input{-webkit-user-select:text;user-select:text}
+#certimg,#fullimg{-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{text-align:center;padding:10px 16px 0}
+header h1{margin:0;font-size:clamp(26px,6.5vw,42px);line-height:1.05;color:var(--gold);font-weight:800}
+header p{margin:2px 0 0;font-size:14px;line-height:1.4;color:#d8def2}
+#sky{position:fixed;inset:0;pointer-events:none;z-index:0}
+main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:0 12px 20px}
+</style>
+<svg id="sky" aria-hidden="true"></svg>
+<header>
+  <h1>صحن قرطبة المكسور</h1>
+  <p>عشرة أسئلة من رواية «ريما ومصباح علاء الدين». كلّ جواب صحيح يُعيد قطعة.</p>
+</header>
+
+<main>
+<style>
+#stage{position:relative;width:min(74vw,30svh,360px);aspect-ratio:1;margin:8px auto 2px}
+#plate{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 14px 22px rgba(0,0,0,.45))}
+.gap{fill:rgba(255,255,255,.06);stroke:rgba(255,255,255,.35);stroke-width:1.2;stroke-dasharray:4 4}
+.shard{opacity:0;transform-box:fill-box;transform-origin:center}
+.shard.on{opacity:1}
+.crack{fill:none;stroke:#8a6b48;stroke-width:1;opacity:.55}
+#bird{position:absolute;width:74px;height:52px;left:0;top:0;opacity:0;pointer-events:none;z-index:3}
+#count{text-align:center;color:var(--gold);font-size:14px;margin-bottom:8px;line-height:1.3}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:4px}
+.dots i{width:13px;height:13px;border-radius:3px 9px 3px 9px;background:rgba(255,255,255,.18);transition:background .4s}
+.dots i.on{background:var(--pink)}
+</style>
+<div id="stage">
+  <svg id="plate" viewBox="0 0 320 320" role="img" aria-label="صحن أندلسي مكسور يكتمل مع كل جواب صحيح"></svg>
+  <svg id="bird" viewBox="0 0 120 84" aria-hidden="true"><use href="#starling"/></svg>
+</div>
+<div id="count"><span id="ctext"></span><div class="dots" id="dots"></div></div>
+
+<style>
+#card{background:var(--cream);color:var(--ink);border-radius:20px;padding:12px 12px 12px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.who{display:flex;gap:12px;align-items:flex-start}
+.who img{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none;border:3px solid var(--gold);background:#ddd}
+.bubble{position:relative;background:#fff;border-radius:14px;padding:6px 10px;font-size:15px;line-height:1.45;flex:1;box-shadow:0 2px 0 rgba(0,0,0,.06)}
+.bubble b{display:block;font-size:13px;color:#b4532f;font-weight:700}
+.bubble.pop{animation:pop .35s ease}
+@keyframes pop{from{transform:scale(.92);opacity:.4}to{transform:none;opacity:1}}
+#q{font-size:clamp(18px,4.6vw,22px);line-height:1.4;font-weight:700;margin:10px 2px 8px;color:var(--ink)}
+#opts{display:grid;gap:8px}
+#opts button{min-height:46px;text-align:start;padding:7px 14px;border-radius:14px;border:2px solid #e2d4b4;background:#fffaf0;color:var(--ink);font-size:17px;cursor:pointer;transition:background .2s,border-color .2s,transform .1s}
+#opts button:hover{border-color:var(--gold)}
+#opts button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+#opts button.ok{background:#dff1e6;border-color:#2e6b4f}
+#opts button.no{background:#fbe3e3;border-color:#c55;animation:shake .35s}
+#opts button:disabled{cursor:default}
+@keyframes shake{25%{transform:translateX(6px)}50%{transform:translateX(-6px)}75%{transform:translateX(3px)}}
+#next{display:none;margin:10px auto 0;min-height:46px;padding:6px 26px;border:0;border-radius:24px;background:var(--ink);color:var(--gold);font-weight:700;font-size:18px;cursor:pointer}
+</style>
+<section id="card" aria-live="polite">
+  <div class="who"><img id="ava" alt=""><div class="bubble" id="say"><b id="name"></b><span id="line"></span></div></div>
+  <div id="q"></div>
+  <div id="opts"></div>
+  <button id="next">القطعة التالية</button>
+</section>
+</main>
+
+<style>
+.ov{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(12,18,40,.78);backdrop-filter:blur(3px)}
+.ov[hidden]{display:none}
+.box{background:var(--cream);color:var(--ink);border-radius:24px;max-width:600px;max-height:96vh;overflow:auto;width:100%;padding:22px 20px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.box img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:4px solid var(--gold)}
+.box h2{margin:8px 0 6px;font-size:28px;line-height:1.1;color:#b4532f}
+.box p{margin:0 0 12px;font-size:17px}
+.box label{display:block;font-size:15px;color:#6b5f55;margin-bottom:4px}
+.box input{width:100%;font-size:18px;padding:10px 12px;border-radius:12px;border:2px solid #e2d4b4;background:#fff;color:var(--ink);text-align:center}
+.box input:focus-visible{outline:3px solid var(--pink)}
+.gsel{display:flex;gap:10px;margin-top:12px}.gsel button{flex:1;min-height:48px;border-radius:12px;border:2px solid #e2d4b4;background:#fff;color:var(--ink);font-size:18px;font-weight:700;cursor:pointer}.gsel button[aria-checked=true]{background:#2e6b4f;border-color:#2e6b4f;color:#fff}.gsel button:focus-visible{outline:3px solid var(--pink)}
+.go{margin-top:14px;min-height:50px;padding:6px 30px;border:0;border-radius:26px;background:#b4532f;color:#fff;font-weight:800;font-size:20px;cursor:pointer}
+.cert{border:3px double #b4532f;border-radius:18px;padding:16px 12px;margin:10px 0 4px;background:#fffaf0}
+.cert small{display:block;color:#6b5f55;font-size:14px}
+.cert strong{display:block;font-size:30px;line-height:1.2;color:var(--ink);margin:4px 0}
+.crew{display:flex;justify-content:center;margin:10px 0 6px}.crew img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #fffaf0;margin-inline-start:-8px}
+#certimg{width:100%;height:auto;border:0;object-fit:contain;border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.25);margin-top:6px;display:block}
+#certimg[hidden]{display:none}
+.cert em{font-style:normal;color:#2e6b4f;font-weight:700}
+</style>
+<div class="ov" id="intro">
+  <div class="box">
+    <img src="tharthar.jpg" alt="الزرزور ثرثار">
+    <h2>مرحبا! أنا ثرثار</h2>
+    <p>في متحف بعيد صحن قديم من قرطبة، رُسمتُ أنا في وسطه… لكنه انكسر عشر قطع! مع كلّ جواب صحيح أطير إليك بقطعة. هل نرمّمه معا؟</p>
+    <label for="who">اكتب اسمك كما تحبّ أن يُكتب على الشهادة</label>
+    <input id="who" maxlength="30" autocomplete="off" placeholder="الاسم">
+    <div class="gsel" role="radiogroup" aria-label="قارئ أم قارئة"><button type="button" id="gm" role="radio" aria-checked="false">أنا قارئ</button><button type="button" id="gf" role="radio" aria-checked="false">أنا قارئة</button></div>
+    <p id="gwarn" hidden style="color:#c55;font-size:15px;margin:6px 0 0">اختر: قارئ أم قارئة؟</p>
+    <button class="go" id="start">هيّا نبدأ</button>
+  </div>
+</div>
+<div class="ov" id="full" hidden style="z-index:20;flex-direction:column;gap:12px;background:rgba(10,14,30,.94)">
+  <img id="fullimg" alt="الشهادة بحجمها الكامل" style="max-width:100%;max-height:72svh;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.6)">
+  <p style="color:#f6eedb;text-align:center;font-size:16px;margin:0;max-width:460px">للحفظ: اضغط على الشهادة مطوّلا واختر «حفظ في الصور» أو «حفظ الصورة». وللطباعة: افتحها من الصور واختر «طباعة».</p>
+  <button class="go" id="fclose" style="margin-top:0">رجوع</button>
+</div>
+<div class="ov" id="end" hidden>
+  <div class="box">
+    <svg viewBox="-6 -6 332 332" width="84" height="84" role="img" aria-label="الصحن مكتملا" style="filter:drop-shadow(0 8px 14px rgba(0,0,0,.3))"><use href="#art"/></svg>
+    <h2>اكتمل الصحن!</h2>
+    <p>هذا ثرثار، وفي منقاره نجمة ريما. <br>«لا يرانا إلّا قارئ»… وها أنت قد رأيتنا.</p>
+    <p id="cwait" style="font-size:15px;color:#6b5f55">تُكتب شهادتك الآن…</p>
+    <img id="certimg" alt="شهادة قارئ يرى" hidden>
+    <p id="chint" hidden style="font-size:14.5px;color:#6b5f55;margin:8px 0 0">اضغط على الشهادة لتكبيرها.</p><p id="dlmsg" hidden style="font-size:14.5px;color:#b4532f;margin:6px 0 0"></p>
+    <button class="go" id="dl" hidden style="background:#2e6b4f">حفظ الشهادة للطباعة</button><br>
+    <button class="go" id="again">نلعب مرة أخرى</button>
+  </div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="starling" viewBox="0 0 120 84">
+      <path d="M96 44 L118 58 L114 64 L92 52Z" fill="#2b1e16"/>
+      <ellipse cx="66" cy="46" rx="32" ry="20" fill="#2b1e16"/>
+      <circle cx="34" cy="30" r="13" fill="#2b1e16"/>
+      <path d="M22 28 L6 32 L22 34Z" fill="#d9a441"/>
+      <path d="M52 40 C66 22 88 18 102 26 C92 34 78 44 58 50Z" fill="#40302a"/>
+      <circle cx="30" cy="27" r="2.6" fill="#f2c96b"/>
+      <g fill="#fff"><circle cx="52" cy="52" r="1.8"/><circle cx="62" cy="58" r="1.6"/><circle cx="74" cy="54" r="1.8"/><circle cx="84" cy="48" r="1.5"/><circle cx="46" cy="42" r="1.4"/><circle cx="70" cy="40" r="1.3"/><circle cx="40" cy="36" r="1.2"/></g>
+      <path d="M58 64 L54 78 M72 64 L74 78" stroke="#d9a441" stroke-width="2.4" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<script>
+{
+const Q=[
+ {c:'safwan',n:'صفوان',say:'أنا صفوان. سؤالي الأول من دفتري الأزرق:',q:'ماذا كُتب على غلاف دفتر صفوان؟',o:['دفتر الأسئلة','دفتر الرسوم','دفتر الواجبات'],ok:'بالضبط! وما زلت أكتب فيه كلّ يوم.',hint:'أنا لا أحبّ الرسم كثيرا… أحبّ أن أسأل.'},
+ {c:'aladdin',n:'علاء الدين',say:'علاء الدين، في خدمة القرّاء!',q:'ما الأمنية الوحيدة التي طلبتها ريما؟',o:['جولة في الأندلس','قطّة صغيرة','أن تصير مشهورة'],ok:'اختيار حكيم… أعجبني أكثر مما كنت أنتظر!',hint:'الجواب على الخريطة الصفراء التي علّقتها المعلّمة سعاد.'},
+ {c:'rima',n:'ريما',say:'قبل أن أقفز على البساط، طلبت شيئا واحدا:',q:'ما الشرط الذي وضعته ريما قبل الرحلة؟',o:['أن تعود قبل الفجر','أن تقود البساط بنفسها','أن تأخذ كتابها معها'],ok:'كتبته على كفّي حتى لا أنساه!',hint:'عندي درس رياضيات في الثامنة صباحا…'},
+ {c:'aladdin',n:'علاء الدين',say:'سقط المصباح في النافورة… ولا أريد أن أتذكّر الباقي.',q:'كيف وصلت ريما إلى المصباح في وسط النافورة؟',o:['في قارب من ورقة برتقال','سباحة حتى الحجر','على ظهر الجنّي'],ok:'صحيح… ولا كلمة عن السباحة، اتّفقنا؟',hint:'شيء أصفر يطفو، مقوّس الطرفين.'},
+ {c:'rima',n:'ريما',say:'النوافير لم تكن تقفز كيفما اتّفق.',q:'كلّ كم عدّة كانت النوافير تقفز؟',o:['خمس عدّات','ثلاث عدّات','عشر عدّات'],ok:'خمسة. دائما خمسة! صار البحر درس رياضيات.',hint:'بعدد أصابع يد واحدة.'},
+ {c:'djinn',n:'الجنّي',say:'(الجنّي لا يتكلّم كثيرا… يشير بإصبعه الضخم إلى طاولة مليئة بالأدوات.)',q:'ماذا رسم الزهراوي في كتابه الكبير؟',o:['أكثر من مئتي أداة جراحية','خرائط للنجوم','أجنحة للطيور'],ok:'(يرفع الجنّي إبهامه الضخم.)',hint:'(يرفع الجنّي ملقطا صغيرا ويهزّه.)'},
+ {c:'zaynab',n:'زينب',say:'خالي عبّاس بن فرناس طار فعلا… ثم سقط.',q:'لماذا سقط عبّاس بن فرناس حين طار؟',o:['لأنه لم يصنع لنفسه ذيلا','لأن الريح توقّفت','لأن جناحيه احترقا'],ok:'قراءة دقيقة! الطيور تنزل على ذيولها.',hint:'تأمّل ثرثار حين يهبط… ماذا يفرد خلفه؟'},
+ {c:'aladdin',n:'علاء الدين',say:'البساط لم يكن يعرف كيف ينعطف…',q:'ماذا صنعت ريما ليصير البساط قادرا على الانعطاف؟',o:['ذيلا من عمامة علاء الدين','جناحين من ريش','شراعا من قميص مبلول'],ok:'عمامتي! في كلّ صور الكتاب… لكنها أعادت ريما إلى بيتها.',hint:'الجواب كان فوق رأسي… حرفيّا.'},
+ {c:'tharthar',n:'ثرثار',say:'أنا أحبّ كلّ ما يلمع!',q:'ماذا أعطت ريما لثرثار مقابل الساعة الذهبية؟',o:['مشبكها الورديّ على شكل نجمة','خاتما ذهبيا','مفتاحا صغيرا'],ok:'«مشبك! مشبك!» (يقلّد ثرثار الصوت ويطير فرحا.)',hint:'شيء يلمع… وكان في شعرها.'},
+ {c:'zaynab',n:'زينب',say:'كلّ الناس في قرطبة لم يروا ريما… إلّا أنا.',q:'لماذا كانت زينب وحدها ترى ريما؟',o:['لأنها قارئة','لأنها ساحرة','لأنها ابنة الزهراوي'],ok:'«لا يرانا إلّا قارئ.»',hint:'الجواب في الصفحة الأولى من الكتاب، تحت بيت المتنبّي.'}
+];
+const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const $=i=>document.getElementById(i);
+let S={i:0,done:[],first:0,tries:0,name:'',g:'',started:false};
+
+/* ---------- sky ---------- */
+const sky=$('sky');
+sky.innerHTML=Array.from({length:60},()=>{const x=Math.random()*100,y=Math.random()*60,r=Math.random()*1.3+.3;return `<circle cx="${x}%" cy="${y}%" r="${r}" fill="#fff" opacity="${(Math.random()*.6+.2).toFixed(2)}"/>`}).join('');
+
+/* ---------- plate ---------- */
+const C=160,R=150,N=10;
+function rnd(seed){let s=seed;return()=>{s=(s*9301+49297)%233280;return s/233280}}
+const rr=rnd(7);
+const cuts=[];
+for(let k=0;k<N;k++){
+  const a=((k*36-90)+(rr()*14-7))*Math.PI/180;const pts=[[C,C]];
+  [34,70,104,132,R+2].forEach((r,j)=>{const da=(rr()*10-5)*Math.PI/180*(j<4?1:0.3);pts.push([C+r*Math.cos(a+da),C+r*Math.sin(a+da)])});
+  cuts.push({a,pts});
+}
+const shardPts=k=>{
+  const A=cuts[k],B=cuts[(k+1)%N];let a0=A.a,a1=B.a;if(a1<=a0)a1+=Math.PI*2;
+  const arc=[];for(let t=1;t<12;t++){const a=a0+(a1-a0)*t/12;arc.push([C+(R+2)*Math.cos(a),C+(R+2)*Math.sin(a)])}
+  return [...A.pts,...arc,...B.pts.slice().reverse()].map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ');
+};
+const centroid=k=>{const A=cuts[k],B=cuts[(k+1)%N];let a1=B.a;if(a1<=A.a)a1+=Math.PI*2;const a=(A.a+a1)/2;return [C+95*Math.cos(a),C+95*Math.sin(a)]};
+const leaf=(a)=>`<g transform="rotate(${a} 160 160)"><path d="M160 34 C171 46 171 60 160 70 C149 60 149 46 160 34Z" fill="#2e6b4f"/><path d="M160 40 L160 66" stroke="#3b2416" stroke-width="1.4"/></g>`;
+const star=(x,y,r)=>{let p=[];for(let k=0;k<10;k++){const rad=k%2?r*.42:r,a=-Math.PI/2+k*Math.PI/5;p.push((x+rad*Math.cos(a)).toFixed(1)+','+(y+rad*Math.sin(a)).toFixed(1))}return `<polygon id="pstar" points="${p.join(' ')}" fill="#e07a9a" stroke="#8a2f4c" stroke-width="1"/>`};
+const art=`<g id="art">
+ <circle cx="160" cy="160" r="152" fill="#f4ebd5" stroke="#5a3a22" stroke-width="3"/>
+ <circle cx="160" cy="160" r="140" fill="none" stroke="#2e6b4f" stroke-width="11"/>
+ <circle cx="160" cy="160" r="140" fill="none" stroke="#3b2416" stroke-width="11" stroke-dasharray="7 15"/>
+ <circle cx="160" cy="160" r="128" fill="none" stroke="#3b2416" stroke-width="1.6"/>
+ ${[0,45,90,135,180,225,270,315].map(leaf).join('')}
+ <circle cx="160" cy="160" r="86" fill="none" stroke="#3b2416" stroke-width="2"/>
+ <circle cx="160" cy="160" r="80" fill="none" stroke="#2e6b4f" stroke-width="1.5" stroke-dasharray="2 5"/>
+ <path d="M104 208 C130 196 190 196 222 206" stroke="#2e6b4f" stroke-width="5" fill="none" stroke-linecap="round"/>
+ <svg x="98" y="112" width="128" height="90" viewBox="0 0 120 84"><use href="#starling"/></svg>
+ ${star(96,145,10)}
+</g>`;
+const plate=$('plate');
+plate.innerHTML=`<defs>${Array.from({length:N},(_,k)=>`<clipPath id="cp${k}"><polygon points="${shardPts(k)}"/></clipPath>`).join('')}</defs>
+ <g style="display:none">${art}</g>
+ ${Array.from({length:N},(_,k)=>`<polygon class="gap" points="${shardPts(k)}"/>`).join('')}
+ ${Array.from({length:N},(_,k)=>`<g class="shard" id="sh${k}"><g clip-path="url(#cp${k})"><use href="#art"/></g><polygon class="crack" points="${shardPts(k)}"/></g>`).join('')}
+ <circle id="glow" cx="96" cy="145" r="0" fill="#ffd1e0" opacity=".0"/>`;
+
+/* ---------- UI ---------- */
+$('dots').innerHTML=Q.map(()=>'<i></i>').join('');
+function paintPlate(){
+  Q.forEach((_,k)=>{$('sh'+k).classList.toggle('on',S.done.includes(k));$('dots').children[k].classList.toggle('on',S.done.includes(k))});
+  $('ctext').textContent=`القطع المرمّمة: ${AR(S.done.length)} من ${AR(N)}`;
+}
+const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+function speak(c,n,t){$('ava').src=c+'.jpg';$('ava').alt=n;$('name').textContent=n;$('line').textContent=t;const b=$('say');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}
+function show(){
+  if(S.i>=Q.length){finish();return}
+  const d=Q[S.i];S.tries=0;
+  speak(d.c,d.n,d.say);
+  $('q').textContent=`${AR(S.i+1)}. ${d.q}`;
+  $('next').style.display='none';
+  $('opts').innerHTML='';
+  shuffle(d.o.map((t,j)=>({t,j}))).forEach(({t,j})=>{
+    const b=document.createElement('button');b.textContent=t;b.dataset.j=j;
+    b.addEventListener('click',()=>answer(b,j));$('opts').appendChild(b);
+  });
+}
+function answer(b,j){
+  const d=Q[S.i];
+  if(j===0){
+    [...$('opts').children].forEach(x=>x.disabled=true);b.classList.add('ok');
+    if(S.tries===0)S.first++;
+    speak(d.c,d.n,d.ok);fly(S.i);
+  }else{
+    S.tries++;b.classList.add('no');b.disabled=true;speak(d.c,d.n,d.hint);
+  }
+  save();
+}
+function fly(k){
+  const st=$('stage'),bird=$('bird'),w=st.clientWidth,[cx,cy]=centroid(k);
+  const tx=cx/320*w-37,ty=cy/320*w-26;
+  const done=()=>{S.done.includes(k)||S.done.push(k);paintPlate();const sh=$('sh'+k);sh.animate?.([{transform:'scale(.7)',opacity:0},{transform:'scale(1.06)',opacity:1},{transform:'scale(1)',opacity:1}],{duration:450,easing:'ease-out'});$('next').style.display='block';$('next').textContent=S.done.length===N?'انظر إلى الصحن!':'القطعة التالية';save()};
+  if(!bird.animate||matchMedia('(prefers-reduced-motion: reduce)').matches){done();return}
+  const a=bird.animate([
+    {transform:`translate(${-w*.3}px,${-w*.25}px) scale(.8)`,opacity:0},
+    {transform:`translate(${tx*.4}px,${ty*.2-40}px) scale(1)`,opacity:1,offset:.45},
+    {transform:`translate(${tx}px,${ty}px) scale(.9)`,opacity:1,offset:.85},
+    {transform:`translate(${tx+w*.4}px,${ty-w*.5}px) scale(.7)`,opacity:0}
+  ],{duration:1600,easing:'ease-in-out'});
+  setTimeout(done,1350);
+}
+function finish(){
+  const g=$('glow');g.animate?.([{r:0,opacity:0},{r:30,opacity:.9},{r:16,opacity:.5}],{duration:1200,fill:'forwards'});
+  setTimeout(()=>{$('end').hidden=false;makeCert()},S.done.length?900:0);
+}
+const loadImg=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
+async function makeCert(){
+  $('cwait').hidden=false;$('certimg').hidden=true;$('chint').hidden=true;
+  try{await Promise.all(['700 60px "Aref Ruqaa"','400 40px Amiri','700 40px Amiri','800 60px "Baloo Bhaijaan 2"'].map(f=>document.fonts.load(f)))}catch(e){}
+  const W=1754,H=1240,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+  const BR='#5a3a22',GR='#2e6b4f',INK='#2a2140',TER='#b4532f',PK='#c2456e';
+  x.direction='rtl';x.textAlign='center';x.textBaseline='alphabetic';
+  x.fillStyle='#f6eedb';x.fillRect(0,0,W,H);
+  const grd=x.createRadialGradient(W/2,H/2,200,W/2,H/2,1000);grd.addColorStop(0,'rgba(255,255,255,.55)');grd.addColorStop(1,'rgba(180,140,90,.18)');x.fillStyle=grd;x.fillRect(0,0,W,H);
+  // border like the plate rim
+  x.strokeStyle=BR;x.lineWidth=6;x.strokeRect(30,30,W-60,H-60);
+  x.strokeStyle=GR;x.lineWidth=22;x.strokeRect(58,58,W-116,H-116);
+  x.strokeStyle=BR;x.setLineDash([14,30]);x.strokeRect(58,58,W-116,H-116);x.setLineDash([]);
+  x.lineWidth=2.5;x.strokeRect(80,80,W-160,H-160);
+  const oct=(cx,cy,r)=>{x.save();x.translate(cx,cy);for(const a of[0,Math.PI/4]){x.save();x.rotate(a);x.fillStyle=a?'#d9a441':GR;x.fillRect(-r,-r,2*r,2*r);x.restore()}x.fillStyle='#f6eedb';x.beginPath();x.arc(0,0,r*.45,0,7);x.fill();x.fillStyle=PK;x.beginPath();x.arc(0,0,r*.22,0,7);x.fill();x.restore()};
+  [[58,58],[W-58,58],[58,H-58],[W-58,H-58]].forEach(([a,b])=>oct(a,b,30));
+  // plate
+  try{
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -6 332 332" width="760" height="760"><defs>${document.getElementById('starling').outerHTML}</defs>${document.getElementById('art').outerHTML}</svg>`;
+    const im=await loadImg('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg));
+    x.save();x.shadowColor='rgba(60,40,20,.35)';x.shadowBlur=30;x.shadowOffsetY=12;x.drawImage(im,130,250,400,400);x.restore();
+  }catch(e){}
+  // heading
+  const F=S.g==='f';
+  x.fillStyle=BR;x.font='800 92px "Baloo Bhaijaan 2"';x.fillText(F?'شهادة قارئة ترى':'شهادة قارئ يرى',W/2,250);
+  const cx=1110;
+  x.fillStyle=INK;x.font='400 38px Amiri';
+  x.fillText('تشهد شخصيات رواية «ريما ومصباح علاء الدين»',cx,350);
+  x.fillText(F?'للكاتب مراد المساري، أنّ القارئة':'للكاتب مراد المساري، أنّ القارئ',cx,402);
+  const nm=S.name||(F?'صديقة ريما':'صديق ريما');
+  let fs=92;x.font=`800 ${fs}px "Baloo Bhaijaan 2"`;while(x.measureText(nm).width>820&&fs>50){fs-=4;x.font=`800 ${fs}px "Baloo Bhaijaan 2"`}
+  x.fillStyle=INK;x.fillText(nm,cx,505);
+  x.strokeStyle='#d9a441';x.lineWidth=3;x.beginPath();x.moveTo(cx-380,550);x.lineTo(cx+380,550);x.stroke();
+  x.font='400 38px Amiri';x.fillStyle=INK;
+  x.fillText(F?'أكملت قراءة الرواية، ورمّمت صحن قرطبة المكسور حتى عاد كما كان،':'أكمل قراءة الرواية، ورمّم صحن قرطبة المكسور حتى عاد كما كان،',cx,614);
+  x.fillText(`${F?'وأجابت':'وأجاب'} عن عشرة أسئلة منها، ${AR(S.first)} من المحاولة الأولى.`,cx,668);
+  x.fillStyle=PK;x.font='700 46px "Baloo Bhaijaan 2"';x.fillText('«لا يرانا إلّا قارئ»',cx,762);
+  // signatures
+  const avatar=async(px,src)=>{try{const im=await loadImg(src);x.save();x.beginPath();x.arc(px,895,62,0,7);x.closePath();x.clip();x.drawImage(im,px-62,833,124,124);x.restore();x.strokeStyle='#d9a441';x.lineWidth=5;x.beginPath();x.arc(px,895,62,0,7);x.stroke()}catch(e){}};
+  const base=(px,role)=>{x.strokeStyle='#8a7a66';x.lineWidth=1.5;x.beginPath();x.moveTo(px-170,1072);x.lineTo(px+170,1072);x.stroke();x.fillStyle='#6b5f55';x.font='400 30px Amiri';x.fillText(role,px,1112)};
+  const star5=(sx,sy,r,c)=>{x.beginPath();for(let k=0;k<10;k++){const rr=k%2?r*.45:r,a=-Math.PI/2+k*Math.PI/5;x.lineTo(sx+rr*Math.cos(a),sy+rr*Math.sin(a))}x.closePath();x.fillStyle=c;x.fill()};
+  // Aladdin: golden-brown ink, flourish ends in his lamp with a curl of smoke
+  await avatar(1440,'aladdin.jpg');
+  x.save();x.translate(1460,1035);x.rotate(-0.06);const AC='#7a4a12';x.fillStyle=AC;x.font='700 64px "Aref Ruqaa"';x.fillText('علاء الدين',0,0);
+  let w=x.measureText('علاء الدين').width;x.strokeStyle=AC;x.lineWidth=3.5;x.lineCap='round';
+  x.beginPath();x.moveTo(w/2+6,12);x.bezierCurveTo(w/4,34,-w/4,6,-w/2-60,20);x.stroke();
+  x.save();x.translate(-w/2-96,14);x.fillStyle='#d9a441';x.strokeStyle=AC;x.lineWidth=2.5;
+  x.beginPath();x.ellipse(0,0,26,12,0,0,7);x.fill();x.stroke();
+  x.beginPath();x.moveTo(-24,-2);x.quadraticCurveTo(-40,-6,-46,-18);x.quadraticCurveTo(-36,-4,-22,6);x.closePath();x.fill();x.stroke();
+  x.beginPath();x.moveTo(24,-4);x.bezierCurveTo(40,-10,42,12,24,8);x.stroke();
+  x.beginPath();x.moveTo(-8,-11);x.quadraticCurveTo(0,-22,8,-11);x.fill();x.stroke();
+  x.strokeStyle='rgba(90,140,220,.75)';x.lineWidth=3;x.beginPath();x.moveTo(-46,-20);x.bezierCurveTo(-60,-40,-30,-48,-44,-62);x.bezierCurveTo(-56,-74,-34,-82,-40,-92);x.stroke();
+  x.restore();x.restore();
+  base(1440,'بطل الكتاب');
+  // Rima: blue ink of her pen, the pink star clip dots her name
+  await avatar(314,'rima.jpg');
+  x.save();x.translate(330,1035);x.rotate(-0.04);const RC='#1f3f8f';x.fillStyle=RC;x.font='700 66px "Aref Ruqaa"';x.fillText('ريما',0,0);
+  w=x.measureText('ريما').width;x.strokeStyle=RC;x.lineWidth=3.5;x.lineCap='round';
+  x.beginPath();x.moveTo(w/2+10,14);x.bezierCurveTo(w/4,34,-w/2,30,-w/2-34,10);x.bezierCurveTo(-w/2-44,2,-w/2-30,-8,-w/2-22,4);x.stroke();
+  star5(-w/2-6,-58,16,'#e07a9a');
+  x.restore();
+  base(314,'بطلة الرحلة');
+  // Tharthar stamp
+  x.save();x.translate(877,960);x.rotate(0.2);x.globalAlpha=.82;x.strokeStyle=PK;x.fillStyle=PK;
+  x.lineWidth=6;x.beginPath();x.arc(0,0,108,0,7);x.stroke();x.lineWidth=2.5;x.beginPath();x.arc(0,0,94,0,7);x.stroke();
+  x.lineCap='round';x.lineJoin='round';
+  const foot=(fx,fy,a,k)=>{x.save();x.translate(fx,fy);x.rotate(a);x.scale(k,k);x.lineWidth=7;x.beginPath();
+    x.moveTo(0,0);x.lineTo(-22,-34);x.moveTo(0,0);x.lineTo(0,-42);x.moveTo(0,0);x.lineTo(22,-34);x.moveTo(0,0);x.lineTo(0,26);x.stroke();
+    [[-22,-34],[0,-42],[22,-34],[0,26]].forEach(([a,b])=>{x.beginPath();x.arc(a,b,5,0,7);x.fill()});x.beginPath();x.arc(0,0,8,0,7);x.fill();x.restore()};
+  foot(-30,-8,-0.25,0.85);foot(30,-32,0.15,0.85);
+  x.font='700 30px "Baloo Bhaijaan 2"';x.fillText('ختم ثرثار',0,70);x.restore();
+  // the djinn never writes: he leaves a giant blue thumbprint
+  x.save();x.translate(1105,985);x.rotate(-0.35);x.globalAlpha=.55;x.strokeStyle='#2f5fb3';x.lineWidth=3.2;
+  for(let i=1;i<=9;i++){x.setLineDash([18+i*4,4+(i%3)*3]);x.beginPath();x.ellipse(0,i*1.5,i*6.5,i*8.5,0,Math.PI*(0.05*(i%2)),Math.PI*(2-0.07*(i%3)));x.stroke()}
+  x.setLineDash([]);x.restore();
+  x.fillStyle='#4a5f8a';x.font='400 24px Amiri';x.fillText('بصمة الجنّي',1105,1100);
+  x.fillStyle='#6b5f55';x.font='400 28px Amiri';x.fillText(new Date().toLocaleDateString('ar-MA',{year:'numeric',month:'long',day:'numeric'}),877,1135);
+  let url;try{url=cv.toDataURL('image/png')}catch(e){url=null}
+  try{cv.toBlob(b=>{window._certBlob=b},'image/png')}catch(e){}
+  $('cwait').hidden=true;
+  if(url){const i=$('certimg');i.src=url;i.hidden=false;$('chint').hidden=false;$('fullimg').src=url;window._cert=url}
+}
+$('next').addEventListener('click',()=>{S.i++;save();show()});
+const setG=g=>{S.g=g;$('gm').setAttribute('aria-checked',g==='m');$('gf').setAttribute('aria-checked',g==='f');$('gwarn').hidden=true};
+$('gm').addEventListener('click',()=>setG('m'));$('gf').addEventListener('click',()=>setG('f'));
+$('start').addEventListener('click',()=>{if(!S.g){$('gwarn').hidden=false;return}S.name=$('who').value.trim();S.started=true;$('intro').hidden=true;save();show()});
+$('certimg').addEventListener('click',()=>{$('full').hidden=false});
+$('fclose').addEventListener('click',()=>{$('full').hidden=true});
+(async()=>{try{const d=await window.claude?.use?.('downloads');if(!d)return;$('dl').hidden=false;
+  $('dl').addEventListener('click',async()=>{const m=$('dlmsg');m.hidden=true;const b=window._certBlob;if(!b)return;
+    try{await d.save({filename:(S.g==='f'?'شهادة قارئة ترى':'شهادة قارئ يرى')+'.png',data:b})}
+    catch(e){const c=e&&e.code;if(c==='declined')return;m.textContent=c==='rate_limited'?'انتظر لحظة ثم أعد المحاولة.':'لم يتمّ الحفظ هنا. اضغط على الشهادة لتكبيرها، ثم احفظها بالضغط المطوّل.';m.hidden=false;$('dl').hidden=c!=='rate_limited'}})}catch(e){}})();
+$('again').addEventListener('click',()=>{S={i:0,done:[],first:0,tries:0,name:S.name,g:S.g,started:true};$('end').hidden=true;paintPlate();save();show()});
+function save(){try{localStorage.setItem('sahn-qurtuba',JSON.stringify(S))}catch(e){}}
+function boot(d){
+  try{const ls=JSON.parse(localStorage.getItem('sahn-qurtuba')||'null');if(ls){S.name=ls.name||'';S.g=ls.g||''}}catch(e){}
+  $('who').value=S.name||'';if(S.g)setG(S.g);
+  paintPlate();
+}
+boot();
+}
+</script>
+</body>
+</html>
