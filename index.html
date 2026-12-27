@@ -42,8 +42,8 @@ main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:0 12px 20
 .gap{fill:rgba(255,255,255,.06);stroke:rgba(255,255,255,.35);stroke-width:1.2;stroke-dasharray:4 4}
 .shard{opacity:0;transform-box:fill-box;transform-origin:center}
 .shard.on{opacity:1}
-.crack{fill:none;stroke:#8a6b48;stroke-width:1;opacity:.55}
-#bird{position:absolute;width:74px;height:52px;left:0;top:0;opacity:0;pointer-events:none;z-index:3}
+.crack{fill:none;stroke:#5b3a22;stroke-width:1.1;opacity:.6}
+#bird{position:absolute;width:92px;height:auto;left:0;top:0;opacity:0;pointer-events:none;z-index:3}
 #count{text-align:center;color:var(--gold);font-size:14px;margin-bottom:8px;line-height:1.3}
 .dots{display:flex;justify-content:center;gap:6px;margin-top:4px}
 .dots i{width:13px;height:13px;border-radius:3px 9px 3px 9px;background:rgba(255,255,255,.18);transition:background .4s}
@@ -51,7 +51,7 @@ main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:0 12px 20
 </style>
 <div id="stage">
   <svg id="plate" viewBox="0 0 320 320" role="img" aria-label="صحن أندلسي مكسور يكتمل مع كل جواب صحيح"></svg>
-  <svg id="bird" viewBox="0 0 120 84" aria-hidden="true"><use href="#starling"/></svg>
+  <img id="bird" src="bird.webp?v=2" alt="">
 </div>
 <div id="count"><span id="ctext"></span><div class="dots" id="dots"></div></div>
 
@@ -104,9 +104,9 @@ main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:0 12px 20
 </style>
 <div class="ov" id="intro">
   <div class="box">
-    <img src="tharthar.jpg" alt="الزرزور ثرثار">
+    <img src="tharthar.jpg?v=2" alt="الزرزور ثرثار">
     <h2>مرحبا! أنا ثرثار</h2>
-    <p>في متحف بعيد صحن قديم من قرطبة، رُسمتُ أنا في وسطه… لكنه انكسر عشر قطع! مع كلّ جواب صحيح أطير إليك بقطعة. هل نرمّمه معا؟</p>
+    <p>هل تذكر الصحن الذي كانت زينب ترسمني عليه حين رأتها ريما أول مرة؟ لقد انكسر عشر قطع! مع كلّ جواب صحيح أطير إليك بقطعة. هل نرمّمه معا؟</p>
     <label for="who">اكتب اسمك كما تحبّ أن يُكتب على الشهادة</label>
     <input id="who" maxlength="30" autocomplete="off" placeholder="الاسم">
     <div class="gsel" role="radiogroup" aria-label="قارئ أم قارئة"><button type="button" id="gm" role="radio" aria-checked="false">أنا قارئ</button><button type="button" id="gf" role="radio" aria-checked="false">أنا قارئة</button></div>
@@ -121,9 +121,9 @@ main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:0 12px 20
 </div>
 <div class="ov" id="end" hidden>
   <div class="box">
-    <svg viewBox="-6 -6 332 332" width="84" height="84" role="img" aria-label="الصحن مكتملا" style="filter:drop-shadow(0 8px 14px rgba(0,0,0,.3))"><use href="#art"/></svg>
+    <img src="dish.webp?v=2" alt="الصحن مكتملا" style="width:120px;height:120px;border:0;border-radius:0;filter:drop-shadow(0 8px 14px rgba(0,0,0,.3))">
     <h2>اكتمل الصحن!</h2>
-    <p>هذا ثرثار، وفي منقاره نجمة ريما. <br>«لا يرانا إلّا قارئ»… وها أنت قد رأيتنا.</p>
+    <p>هذا ثرثار كما رسمته زينب، وفي منقاره نجمة ريما. <br>«لا يرانا إلّا قارئ»… وها أنت قد رأيتنا.</p>
     <p id="cwait" style="font-size:15px;color:#6b5f55">تُكتب شهادتك الآن…</p>
     <img id="certimg" alt="شهادة قارئ يرى" hidden>
     <p id="chint" hidden style="font-size:14.5px;color:#6b5f55;margin:8px 0 0">اضغط على الشهادة لتكبيرها.</p><p id="dlmsg" hidden style="font-size:14.5px;color:#b4532f;margin:6px 0 0"></p>
@@ -132,34 +132,19 @@ main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:0 12px 20
   </div>
 </div>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="starling" viewBox="0 0 120 84">
-      <path d="M96 44 L118 58 L114 64 L92 52Z" fill="#2b1e16"/>
-      <ellipse cx="66" cy="46" rx="32" ry="20" fill="#2b1e16"/>
-      <circle cx="34" cy="30" r="13" fill="#2b1e16"/>
-      <path d="M22 28 L6 32 L22 34Z" fill="#d9a441"/>
-      <path d="M52 40 C66 22 88 18 102 26 C92 34 78 44 58 50Z" fill="#40302a"/>
-      <circle cx="30" cy="27" r="2.6" fill="#f2c96b"/>
-      <g fill="#fff"><circle cx="52" cy="52" r="1.8"/><circle cx="62" cy="58" r="1.6"/><circle cx="74" cy="54" r="1.8"/><circle cx="84" cy="48" r="1.5"/><circle cx="46" cy="42" r="1.4"/><circle cx="70" cy="40" r="1.3"/><circle cx="40" cy="36" r="1.2"/></g>
-      <path d="M58 64 L54 78 M72 64 L74 78" stroke="#d9a441" stroke-width="2.4" stroke-linecap="round"/>
-    </symbol>
-  </defs>
-</svg>
-
 <script>
 {
 const Q=[
- {c:'safwan',n:'صفوان',say:'أنا صفوان. سؤالي الأول من دفتري الأزرق:',q:'ماذا كُتب على غلاف دفتر صفوان؟',o:['دفتر الأسئلة','دفتر الرسوم','دفتر الواجبات'],ok:'بالضبط! وما زلت أكتب فيه كلّ يوم.',hint:'أنا لا أحبّ الرسم كثيرا… أحبّ أن أسأل.'},
  {c:'aladdin',n:'علاء الدين',say:'علاء الدين، في خدمة القرّاء!',q:'ما الأمنية الوحيدة التي طلبتها ريما؟',o:['جولة في الأندلس','قطّة صغيرة','أن تصير مشهورة'],ok:'اختيار حكيم… أعجبني أكثر مما كنت أنتظر!',hint:'الجواب على الخريطة الصفراء التي علّقتها المعلّمة سعاد.'},
- {c:'rima',n:'ريما',say:'قبل أن أقفز على البساط، طلبت شيئا واحدا:',q:'ما الشرط الذي وضعته ريما قبل الرحلة؟',o:['أن تعود قبل الفجر','أن تقود البساط بنفسها','أن تأخذ كتابها معها'],ok:'كتبته على كفّي حتى لا أنساه!',hint:'عندي درس رياضيات في الثامنة صباحا…'},
- {c:'aladdin',n:'علاء الدين',say:'سقط المصباح في النافورة… ولا أريد أن أتذكّر الباقي.',q:'كيف وصلت ريما إلى المصباح في وسط النافورة؟',o:['في قارب من ورقة نارنج','سباحة حتى الحجر','على ظهر الجنّي'],ok:'صحيح… ولا كلمة عن السباحة، اتّفقنا؟',hint:'شيء أصفر يطفو، مقوّس الطرفين.'},
- {c:'rima',n:'ريما',say:'النوافير لم تكن تقفز كيفما اتّفق.',q:'كلّ كم عدّة كانت النوافير تقفز؟',o:['خمس عدّات','ثلاث عدّات','عشر عدّات'],ok:'خمسة. دائما خمسة! صار البحر درس رياضيات.',hint:'بعدد أصابع يد واحدة.'},
- {c:'djinn',n:'الجنّي',say:'(الجنّي لا يتكلّم كثيرا… يشير بإصبعه الضخم إلى طاولة مليئة بالأدوات.)',q:'ماذا رسم الزهراوي في كتابه الكبير؟',o:['أكثر من مئتي أداة جراحية','خرائط للنجوم','أجنحة للطيور'],ok:'(يرفع الجنّي إبهامه الضخم.)',hint:'(يرفع الجنّي ملقطا صغيرا ويهزّه.)'},
- {c:'zaynab',n:'زينب',say:'خالي عبّاس بن فرناس طار فعلا… ثم سقط.',q:'لماذا سقط عبّاس بن فرناس حين طار؟',o:['لأنه لم يصنع لنفسه ذيلا','لأن الريح توقّفت','لأن جناحيه احترقا'],ok:'قراءة دقيقة! الطيور تنزل على ذيولها.',hint:'تأمّل ثرثار حين يهبط… ماذا يفرد خلفه؟'},
- {c:'aladdin',n:'علاء الدين',say:'البساط لم يكن يعرف كيف ينعطف…',q:'ماذا صنعت ريما ليصير البساط قادرا على الانعطاف؟',o:['ذيلا من عمامة علاء الدين','جناحين من ريش','شراعا من قميص مبلول'],ok:'عمامتي! في كلّ صور الكتاب… لكنها أعادت ريما إلى بيتها.',hint:'الجواب كان فوق رأسي… حرفيّا.'},
- {c:'tharthar',n:'ثرثار',say:'أنا أحبّ كلّ ما يلمع!',q:'ماذا أعطت ريما لثرثار مقابل الساعة الذهبية؟',o:['مشبكها الورديّ على شكل نجمة','خاتما ذهبيا','مفتاحا صغيرا'],ok:'«مشبك! مشبك!» (يقلّد ثرثار الصوت ويطير فرحا.)',hint:'شيء يلمع… وكان في شعرها.'},
- {c:'zaynab',n:'زينب',say:'كلّ الناس في قرطبة لم يروا ريما… إلّا أنا.',q:'لماذا كانت زينب وحدها ترى ريما؟',o:['لأنها قارئة','لأنها ساحرة','لأنها ابنة الزهراوي'],ok:'«لا يرانا إلّا قارئ.»',hint:'الجواب في الصفحة الأولى من الكتاب، تحت بيت المتنبّي.'}
+ {c:'rima',n:'ريما',say:'قبل أن أقفز على البساط، طلبت شيئا واحدا:',q:'ما الشرط الذي وضعته ريما قبل الرحلة؟',o:['أن تعود قبل الفجر','أن تقود البساط بنفسها','أن تأخذ كتابها معها'],ok:'كتبته على كفّي حتى أتذكّره!',hint:'عندي درس رياضيات في الثامنة صباحا…'},
+ {c:'aladdin',n:'علاء الدين',say:'سقط المصباح في النافورة… والباقي سرّ بيني وبين ريما.',q:'كيف وصلت ريما إلى المصباح في وسط النافورة؟',o:['في قارب من ورقة نارنج','سباحة حتى الحجر','على ظهر الجنّي'],ok:'صحيح… ولا كلمة عن السباحة، اتّفقنا؟',hint:'شيء أصفر يطفو، مقوّس الطرفين.'},
+ {c:'rima',n:'ريما',say:'كانت النوافير تقفز معا، وتهدأ معا.',q:'كلّ كم عدّة كانت النوافير تقفز؟',o:['خمس عدّات','ثلاث عدّات','عشر عدّات'],ok:'خمسة. دائما خمسة!',hint:'بعدد أصابع يد واحدة.'},
+ {c:'djinn',n:'الجنّي',say:'(يشير الجنّي بإصبعه الضخم إلى طاولة مليئة بالأدوات.)',q:'ماذا رسم الزهراوي في كتابه الكبير؟',o:['أكثر من مئتي أداة جراحية','خرائط للنجوم','أجنحة للطيور'],ok:'(يرفع الجنّي إبهامه الضخم.)',hint:'(يرفع الجنّي ملقطا صغيرا ويهزّه.)'},
+ {c:'zaynab',n:'زينب',say:'خالي عبّاس بن فرناس طار فعلا… ثم سقط.',q:'لماذا سقط عبّاس بن فرناس حين طار؟',o:['لأنه نسي أن يصنع ذيلا','لأن الريح توقّفت','لأن جناحيه احترقا'],ok:'قراءة دقيقة! الطيور تحتاج إلى ذيولها حين تنزل.',hint:'تأمّل ثرثار حين يهبط… ماذا يفرد خلفه؟'},
+ {c:'zaynab',n:'زينب',say:'مرّت ريما بأهل قرطبة كلّهم، وأنا التي رأيتها.',q:'لماذا كانت زينب وحدها ترى ريما؟',o:['لأنها قارئة','لأنها ساحرة','لأنها ابنة الزهراوي'],ok:'«لا يرانا إلّا قارئ.»',hint:'الجواب في أوّل الكتاب، تحت بيت المتنبّي.'},
+ {c:'aladdin',n:'علاء الدين',say:'البساط يعرف كيف يطير، أما الانعطاف…',q:'ماذا صنعت ريما ليصير البساط قادرا على الانعطاف؟',o:['ذيلا من عمامة علاء الدين','جناحين من ريش','شراعا من قميص مبلول'],ok:'عمامتي! الناس يعرفونني بها… لكنها أعادتنا إلى البيت.',hint:'الجواب كان فوق رأسي… حرفيّا.'},
+ {c:'tharthar',n:'ثرثار',say:'أنا أحبّ كلّ ما يلمع!',q:'ماذا أعطت ريما لثرثار مقابل الساعة الذهبية؟',o:['مشبكها الورديّ على شكل نجمة','خاتما ذهبيا','مفتاحا صغيرا'],ok:'وضعته في أحسن مكان في بيتي!',hint:'شيء يلمع… وكان في شعرها.'},
+ {c:'safwan',n:'صفوان',say:'حكت لي ريما حكاية الملك الذي نزل إلى البئر وراء تاجه. كتبتها كلّها.',q:'ماذا وجد الملك في قاع البئر؟',o:['بابا','كنزا','سمكة ذهبية'],ok:'باب! زينب تقول: وراءه بحر. وريما تقول: سلّم. وأنا أقول: بستان. وأنت؟',hint:'شيء يُفتح ويُغلق… ولا أحد يعرف ما وراءه.'}
 ];
 const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const $=i=>document.getElementById(i);
@@ -170,7 +155,7 @@ const sky=$('sky');
 sky.innerHTML=Array.from({length:60},()=>{const x=Math.random()*100,y=Math.random()*60,r=Math.random()*1.3+.3;return `<circle cx="${x}%" cy="${y}%" r="${r}" fill="#fff" opacity="${(Math.random()*.6+.2).toFixed(2)}"/>`}).join('');
 
 /* ---------- plate ---------- */
-const C=160,R=150,N=10;
+const C=160,R=153,N=10;
 function rnd(seed){let s=seed;return()=>{s=(s*9301+49297)%233280;return s/233280}}
 const rr=rnd(7);
 const cuts=[];
@@ -185,26 +170,13 @@ const shardPts=k=>{
   return [...A.pts,...arc,...B.pts.slice().reverse()].map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ');
 };
 const centroid=k=>{const A=cuts[k],B=cuts[(k+1)%N];let a1=B.a;if(a1<=A.a)a1+=Math.PI*2;const a=(A.a+a1)/2;return [C+95*Math.cos(a),C+95*Math.sin(a)]};
-const leaf=(a)=>`<g transform="rotate(${a} 160 160)"><path d="M160 34 C171 46 171 60 160 70 C149 60 149 46 160 34Z" fill="#2e6b4f"/><path d="M160 40 L160 66" stroke="#3b2416" stroke-width="1.4"/></g>`;
-const star=(x,y,r)=>{let p=[];for(let k=0;k<10;k++){const rad=k%2?r*.42:r,a=-Math.PI/2+k*Math.PI/5;p.push((x+rad*Math.cos(a)).toFixed(1)+','+(y+rad*Math.sin(a)).toFixed(1))}return `<polygon id="pstar" points="${p.join(' ')}" fill="#e07a9a" stroke="#8a2f4c" stroke-width="1"/>`};
-const art=`<g id="art">
- <circle cx="160" cy="160" r="152" fill="#f4ebd5" stroke="#5a3a22" stroke-width="3"/>
- <circle cx="160" cy="160" r="140" fill="none" stroke="#2e6b4f" stroke-width="11"/>
- <circle cx="160" cy="160" r="140" fill="none" stroke="#3b2416" stroke-width="11" stroke-dasharray="7 15"/>
- <circle cx="160" cy="160" r="128" fill="none" stroke="#3b2416" stroke-width="1.6"/>
- ${[0,45,90,135,180,225,270,315].map(leaf).join('')}
- <circle cx="160" cy="160" r="86" fill="none" stroke="#3b2416" stroke-width="2"/>
- <circle cx="160" cy="160" r="80" fill="none" stroke="#2e6b4f" stroke-width="1.5" stroke-dasharray="2 5"/>
- <path d="M104 208 C130 196 190 196 222 206" stroke="#2e6b4f" stroke-width="5" fill="none" stroke-linecap="round"/>
- <svg x="98" y="112" width="128" height="90" viewBox="0 0 120 84"><use href="#starling"/></svg>
- ${star(96,145,10)}
-</g>`;
+const art=`<g id="art"><image href="dish.webp?v=2" x="5" y="5" width="310" height="310"/></g>`;
 const plate=$('plate');
 plate.innerHTML=`<defs>${Array.from({length:N},(_,k)=>`<clipPath id="cp${k}"><polygon points="${shardPts(k)}"/></clipPath>`).join('')}</defs>
  <g style="display:none">${art}</g>
  ${Array.from({length:N},(_,k)=>`<polygon class="gap" points="${shardPts(k)}"/>`).join('')}
  ${Array.from({length:N},(_,k)=>`<g class="shard" id="sh${k}"><g clip-path="url(#cp${k})"><use href="#art"/></g><polygon class="crack" points="${shardPts(k)}"/></g>`).join('')}
- <circle id="glow" cx="96" cy="145" r="0" fill="#ffd1e0" opacity=".0"/>`;
+ <circle id="glow" cx="218.5" cy="136" r="0" fill="#ffe9b0" opacity=".0"/>`;
 
 /* ---------- UI ---------- */
 $('dots').innerHTML=Q.map(()=>'<i></i>').join('');
@@ -213,7 +185,7 @@ function paintPlate(){
   $('ctext').textContent=`القطع المرمّمة: ${AR(S.done.length)} من ${AR(N)}`;
 }
 const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
-function speak(c,n,t){$('ava').src=c+'.jpg';$('ava').alt=n;$('name').textContent=n;$('line').textContent=t;const b=$('say');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}
+function speak(c,n,t){$('ava').src=c+'.jpg?v=2';$('ava').alt=n;$('name').textContent=n;$('line').textContent=t;const b=$('say');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}
 function show(){
   if(S.i>=Q.length){finish();return}
   const d=Q[S.i];S.tries=0;
@@ -239,7 +211,7 @@ function answer(b,j){
 }
 function fly(k){
   const st=$('stage'),bird=$('bird'),w=st.clientWidth,[cx,cy]=centroid(k);
-  const tx=cx/320*w-37,ty=cy/320*w-26;
+  const tx=cx/320*w-46,ty=cy/320*w-50;
   const done=()=>{S.done.includes(k)||S.done.push(k);paintPlate();const sh=$('sh'+k);sh.animate?.([{transform:'scale(.7)',opacity:0},{transform:'scale(1.06)',opacity:1},{transform:'scale(1)',opacity:1}],{duration:450,easing:'ease-out'});$('next').style.display='block';$('next').textContent=S.done.length===N?'انظر إلى الصحن!':'القطعة التالية';save()};
   if(!bird.animate||matchMedia('(prefers-reduced-motion: reduce)').matches){done();return}
   const a=bird.animate([
@@ -272,8 +244,7 @@ async function makeCert(){
   [[58,58],[W-58,58],[58,H-58],[W-58,H-58]].forEach(([a,b])=>oct(a,b,30));
   // plate
   try{
-    const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -6 332 332" width="760" height="760"><defs>${document.getElementById('starling').outerHTML}</defs>${document.getElementById('art').outerHTML}</svg>`;
-    const im=await loadImg('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg));
+    const im=await loadImg('dish.webp?v=2');
     x.save();x.shadowColor='rgba(60,40,20,.35)';x.shadowBlur=30;x.shadowOffsetY=12;x.drawImage(im,130,250,400,400);x.restore();
   }catch(e){}
   // heading
@@ -296,7 +267,7 @@ async function makeCert(){
   const base=(px,role)=>{x.strokeStyle='#8a7a66';x.lineWidth=1.5;x.beginPath();x.moveTo(px-170,1072);x.lineTo(px+170,1072);x.stroke();x.fillStyle='#6b5f55';x.font='400 30px Amiri';x.fillText(role,px,1112)};
   const star5=(sx,sy,r,c)=>{x.beginPath();for(let k=0;k<10;k++){const rr=k%2?r*.45:r,a=-Math.PI/2+k*Math.PI/5;x.lineTo(sx+rr*Math.cos(a),sy+rr*Math.sin(a))}x.closePath();x.fillStyle=c;x.fill()};
   // Aladdin: golden-brown ink, flourish ends in his lamp with a curl of smoke
-  await avatar(1440,'aladdin.jpg');
+  await avatar(1440,'aladdin.jpg?v=2');
   x.save();x.translate(1460,1035);x.rotate(-0.06);const AC='#7a4a12';x.fillStyle=AC;x.font='700 64px "Aref Ruqaa"';x.fillText('علاء الدين',0,0);
   let w=x.measureText('علاء الدين').width;x.strokeStyle=AC;x.lineWidth=3.5;x.lineCap='round';
   x.beginPath();x.moveTo(w/2+6,12);x.bezierCurveTo(w/4,34,-w/4,6,-w/2-60,20);x.stroke();
@@ -309,7 +280,7 @@ async function makeCert(){
   x.restore();x.restore();
   base(1440,'بطل الكتاب');
   // Rima: blue ink of her pen, the pink star clip dots her name
-  await avatar(314,'rima.jpg');
+  await avatar(314,'rima.jpg?v=2');
   x.save();x.translate(330,1035);x.rotate(-0.04);const RC='#1f3f8f';x.fillStyle=RC;x.font='700 66px "Aref Ruqaa"';x.fillText('ريما',0,0);
   w=x.measureText('ريما').width;x.strokeStyle=RC;x.lineWidth=3.5;x.lineCap='round';
   x.beginPath();x.moveTo(w/2+10,14);x.bezierCurveTo(w/4,34,-w/2,30,-w/2-34,10);x.bezierCurveTo(-w/2-44,2,-w/2-30,-8,-w/2-22,4);x.stroke();
